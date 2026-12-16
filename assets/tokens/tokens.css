@@ -1,0 +1,42 @@
+:root {
+  /* Figma LIMB hero (1569:124518) */
+  --color-brand: #007f89;
+  --color-brand-mid: #3399a1;
+  --color-brand-ink: #00444b;
+  --color-brand-soft: #bbe3e8;
+  --color-accent: #ef5b20;
+  --color-accent-cta: #ef5b20;
+  --color-accent-soft: rgba(239, 91, 32, 0.2);
+  /* Figma 1639:10280 — angular fill оранжевых CTA */
+  --fill-accent-cta: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 343 56' preserveAspectRatio='none'><g transform='matrix(3.8503 -9.2 -6.6018 -2.7629 128.5 164.5)'><foreignObject x='-446.89' y='-446.89' width='893.78' height='893.78'><div xmlns='http://www.w3.org/1999/xhtml' style='background-image:conic-gradient(from 90deg, rgb(239, 91, 32) -18.3%, rgb(236, 93, 37) 2.3075%, rgb(239, 91, 32) 10.063%, rgb(239, 91, 32) 81.7%, rgb(236, 93, 37) 102.31%);height:100%;width:100%'></div></foreignObject></g></svg>");
+  --color-ink: #133e42;
+  --color-text: #5d7779;
+  --color-muted: #5d7779;
+  --color-bg: #ffffff;
+  --color-surface: #ffffff;
+  --color-line: rgba(93, 119, 121, 0.2);
+  --color-on-brand: #ffffff;
+  --color-on-brand-muted: rgba(255, 255, 255, 0.8);
+  --font-display: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --font-sans: "Inter", "Segoe UI", Arial, sans-serif;
+  --text-display: 700 40px/1.2 var(--font-display);
+  --text-title: 600 28px/1.2 var(--font-sans);
+  --text-body: 400 16px/1.5 var(--font-sans);
+  --text-ui: 500 16px/1.2 var(--font-sans);
+  --space-page: 16px;
+  --space-section: 48px;
+  /* Figma: radius 16, corner smoothing 60% → CSS squircle */
+  --radius: 16px;
+  --radius-inner: 12px; /* только стрелка внутри promo-карточки */
+  --corner-smooth: squircle;
+  --radius-btn: var(--radius);
+  --radius-input: var(--radius);
+  --radius-card: var(--radius);
+  --radius-option: var(--radius);
+  --radius-media: var(--radius);
+  --radius-icon: var(--radius);
+  --radius-pill: var(--radius);
+  --tap: 48px;
+  --track: 0;
+  --track-display: -1px;
+}

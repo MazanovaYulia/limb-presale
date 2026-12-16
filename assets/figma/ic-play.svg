@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="xMidYMid meet" overflow="visible" style="display: block;" width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-20" y="-20" width="88" height="88"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(10px);clip-path:url(#bgblur_0_0_4_clip_path);height:100%;width:100%"></div></foreignObject><g id="ic:round-play-arrow" data-figma-bg-blur-radius="20">
+<rect width="48" height="48" rx="24" fill="white" fill-opacity="0.2"/>
+<path id="Vector" d="M17.1429 15.2459V32.7517C17.1429 34.0866 18.6129 34.8977 19.7451 34.1711L33.4996 25.4182C33.7404 25.2658 33.9387 25.055 34.0762 24.8053C34.2136 24.5557 34.2857 24.2753 34.2857 23.9904C34.2857 23.7054 34.2136 23.425 34.0762 23.1754C33.9387 22.9258 33.7404 22.7149 33.4996 22.5625L19.7451 13.8266C19.4902 13.6617 19.1956 13.5687 18.8922 13.5574C18.5889 13.546 18.2882 13.6168 18.0217 13.7621C17.7552 13.9074 17.5329 14.122 17.3783 14.3832C17.2236 14.6443 17.1423 14.9424 17.1429 15.2459Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_4_clip_path" transform="translate(20 20)"><rect width="48" height="48" rx="24"/>
+</clipPath></defs>
+</svg>

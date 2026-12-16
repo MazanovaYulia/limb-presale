@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=375" />
+  <title>LIMB — каталог 375</title>
+  <link rel="stylesheet" href="mockup.css" />
+</head>
+<body>
+  <div class="artboard artboard--375">
+    <header class="header">
+      <a href="home_375.html"><img class="logo" src="../../05_assets/client/logo-prototype.png" alt="LIMB" /></a>
+      <div class="header__grow"></div>
+      <select class="city" aria-label="Город"><option>Москва</option><option>Санкт-Петербург</option><option>Ростов-на-Дону</option></select>
+      <button class="btn btn--sm" type="button" data-open>Заявка</button>
+    </header>
+
+    <section class="section" id="protezy-nog">
+      <h2>Протезы ног</h2>
+      <p class="intro">Как на&nbsp;страницах уровня голени у&nbsp;Ортомакса: тип, этап, консультация. Пока макет раздела — без внутренней витрины.</p>
+      <div class="levels" style="margin-top:16px">
+        <button class="chip is-on" type="button">Голень</button>
+        <button class="chip" type="button">Бедро</button>
+        <button class="chip" type="button">Таз</button>
+      </div>
+      <article class="direction" style="margin-top:16px">
+        <img src="../../05_assets/client/shin.svg" alt="" width="343" height="160" />
+        <div class="direction__body">
+          <h3>Протез голени</h3>
+          <p>Модульные, с&nbsp;механической или микропроцессорной стопой — под активность. Комплектацию утвердит протезист.</p>
+          <p class="note">Отдельные страницы уровней появятся после показа.</p>
+          <button class="btn btn--block" type="button" style="margin-top:14px" data-open>Обсудить решение</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="protezy-ruk">
+      <h2>Протезы рук</h2>
+      <p class="intro">Пальцы, кисть, предплечье, плечо. Пока заглушка раздела.</p>
+      <div class="levels" style="margin-top:16px">
+        <button class="chip is-on" type="button">Пальцы</button>
+        <button class="chip" type="button">Кисть</button>
+        <button class="chip" type="button">Предплечье</button>
+        <button class="chip" type="button">Плечо</button>
+      </div>
+      <article class="direction" style="margin-top:16px">
+        <img src="../../05_assets/client/hands.png" alt="" width="343" height="160" />
+        <div class="direction__body">
+          <h3>Верхние конечности</h3>
+          <p>Косметика, работа, бионика — под задачу. Решение после осмотра.</p>
+          <button class="btn btn--block" type="button" style="margin-top:14px" data-open>Обсудить решение</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="tsr">
+      <h2>Коляски и&nbsp;другое</h2>
+      <p class="intro">Знаете модель — в&nbsp;карточке. Нет — заявка на&nbsp;подбор.</p>
+      <div class="levels" style="margin-top:16px">
+        <button class="chip is-on" type="button">Все</button>
+        <button class="chip" type="button">Лайнеры</button>
+        <button class="chip" type="button">Стопы</button>
+        <button class="chip" type="button">Коляски</button>
+        <button class="chip" type="button">Уход</button>
+      </div>
+      <article class="direction" style="margin-top:16px">
+        <img src="../../05_assets/client/shin.svg" alt="" width="343" height="160" />
+        <div class="direction__body">
+          <h3>Протезная стопа</h3>
+          <p class="note">Комплектующие · наличие уточнить в&nbsp;филиале</p>
+          <p style="font-weight:800;font-size:20px;margin:8px 0">Цена по&nbsp;запросу</p>
+          <button class="btn btn--block" type="button" data-open>Оставить заявку на&nbsp;изделие</button>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <div class="dock" role="region" aria-label="Быстрая заявка">
+    <a class="dock__call" href="tel:+78005514717" aria-label="Позвонить">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.5-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+    <button class="btn" type="button" id="dock-cta" data-open>Получить консультацию</button>
+  </div>
+
+  <div class="modal" id="modal">
+    <form class="sheet">
+      <h2>Заявка</h2>
+      <div class="ctx" id="modal-ctx" hidden></div>
+      <label>Имя <input name="name" /></label>
+      <label>Телефон <input name="tel" type="tel" required /></label>
+      <button class="btn btn--block" type="submit" style="margin-top:14px">Отправить</button>
+      <button class="btn btn--ghost" type="button" id="close" style="margin-top:12px">Закрыть</button>
+    </form>
+  </div>
+  <script>
+    const modal = document.getElementById("modal");
+    document.querySelectorAll("[data-open]").forEach((b) => b.addEventListener("click", () => modal.classList.add("is-open")));
+    document.getElementById("close").addEventListener("click", () => modal.classList.remove("is-open"));
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) el.scrollIntoView();
+    }
+  </script>
+</body>
+</html>

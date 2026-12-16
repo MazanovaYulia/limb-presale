@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>LIMB — макет главной</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      font-family: Inter, system-ui, sans-serif;
+      background: #007f89;
+      color: #fff;
+    }
+    .card {
+      width: min(420px, 100%);
+      padding: 32px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+    }
+    h1 { margin: 0 0 8px; font: 700 28px/1.2 Manrope, Inter, sans-serif; }
+    p { margin: 0 0 24px; opacity: 0.85; line-height: 1.4; }
+    a {
+      display: block;
+      margin: 0 0 12px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #ef5b20;
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+    }
+    a.secondary { background: rgba(255, 255, 255, 0.18); }
+    .hint { margin: 16px 0 0; font-size: 13px; opacity: 0.7; }
+  </style>
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search);
+      if (q.get("auto") === "0") return;
+      var wide = window.matchMedia("(min-width: 900px)").matches;
+      var target = wide ? "home_1440.html" : "home_375.html";
+      if (q.get("bp") === "desktop") target = "home_1440.html";
+      if (q.get("bp") === "mobile") target = "home_375.html";
+      if (q.has("bp") || q.get("auto") === "1") location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <div class="card">
+    <h1>LIMB</h1>
+    <p>Макет главной — два брейкпоинта.</p>
+    <a href="home_375.html">Мобильные устройства, 375px</a>
+    <a class="secondary" href="home_1440.html">Десктоп, 1440px</a>
+    <p class="hint">На&nbsp;телефоне контент тянется с&nbsp;отступом 16px по&nbsp;бокам. На&nbsp;широком экране сохраняется контейнер в&nbsp;1200px</p>
+  </div>
+</body>
+</html>

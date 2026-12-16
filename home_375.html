@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LIMB — мобилка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mockup.css?v=115" />
+</head>
+<body>
+  <div class="artboard artboard--375">
+    <header class="topbar">
+      <img class="topbar__logo" src="assets/figma/logo-limb.svg" alt="limb" width="67" height="24" />
+      <div class="topbar__actions">
+        <a class="icon-btn" href="tel:+78005514717" aria-label="Позвонить">
+          <img src="assets/figma/ic-phone.svg" alt="" width="32" height="32" />
+        </a>
+        <span class="icon-btn icon-btn--static" id="menu-btn" aria-hidden="true">
+          <img src="assets/figma/ic-menu.svg" alt="" width="32" height="32" />
+        </span>
+      </div>
+    </header>
+
+    <nav class="menu-drawer" id="menu-drawer" hidden>
+      <a href="#route">Мой план</a>
+      <a href="#types">Протезы</a>
+      <a href="#process">Госпрограмма</a>
+      <a href="#contact">Контакты</a>
+      <button class="btn btn--accent btn--block" type="button" data-open>Получить консультацию</button>
+    </nav>
+
+    <section class="hero hero--figma" id="route">
+      <div class="hero__intro">
+        <h1>Изготовление протеза и&nbsp;реабилитация</h1>
+        <p class="hero__lead">Ответьте на&nbsp;4 вопроса, чтобы получить персональный план действий</p>
+      </div>
+
+      <div class="quiz quiz--glass" id="quiz">
+        <div class="quiz__body" id="quiz-body">
+          <div class="quiz__head-row">
+            <span class="quiz__badge" id="quiz-count">1 / 4</span>
+            <p class="quiz__q" id="quiz-q"></p>
+          </div>
+          <div class="quiz__options" id="quiz-options" role="radiogroup"></div>
+          <div class="quiz__nav" id="quiz-nav"></div>
+        </div>
+
+        <div class="quiz__result" id="quiz-result" hidden>
+          <article class="plan-card" id="plan-card">
+            <header class="plan-card__head">
+              <div class="plan-card__titles">
+                <h3 class="plan-card__title">План реабилитации</h3>
+                <button class="plan-card__retry" type="button" id="plan-retry">
+                  <img src="assets/figma/ic-refresh.svg" alt="" width="20" height="20" />
+                  <span>Пройти ещё&nbsp;раз</span>
+                </button>
+              </div>
+              <div class="plan-card__actions">
+                <button class="plan-card__icon-btn" type="button" id="memo-send" aria-label="Поделиться">
+                  <img src="assets/figma/ic-share.svg" alt="" width="32" height="32" />
+                </button>
+                <button class="plan-card__icon-btn" type="button" id="memo-pdf" aria-label="Скачать PDF">
+                  <img src="assets/figma/ic-download.svg" alt="" width="32" height="32" />
+                </button>
+              </div>
+            </header>
+            <div class="plan-card__body" id="plan-card-body">
+              <div class="plan-card__block">
+                <b>Вводные данные</b>
+                <p id="plan-summary"></p>
+              </div>
+              <div class="plan-card__block plan-card__block--steps">
+                <b>Дальнейшие действия</b>
+                <ol class="plan-card__steps" id="plan-steps"></ol>
+              </div>
+            </div>
+          </article>
+
+          <form class="lead" id="memo-lead" action="#" method="post">
+            <p class="lead__text">Хотите разобрать план с&nbsp;протезистом? Оставьте телефон — перезвоним в&nbsp;течение 30&nbsp;минут</p>
+            <div class="lead__fields">
+              <div class="lead__inputs">
+                <label class="field">
+                  <span class="visually-hidden">Ваше имя</span>
+                  <input name="name" autocomplete="name" placeholder="Ваше имя" />
+                </label>
+                <label class="field">
+                  <span class="visually-hidden">Телефон</span>
+                  <input name="tel" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
+                </label>
+              </div>
+              <label class="consent">
+                <input class="consent__input" type="checkbox" name="consent" required />
+                <span class="consent__box" aria-hidden="true"></span>
+                <span class="consent__text">Даю согласие <a href="#">на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="#">условия пользовательского соглашения</a></span>
+              </label>
+            </div>
+            <button class="btn btn--accent btn--block" type="submit">Обсудить план</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="promo" id="promo">
+        <div class="promo__track" id="promo-track">
+          <a class="promo__card promo__card--gov" href="#process" data-promo-key="gov">
+            <span class="promo__inner">
+              <span class="promo__arrow" aria-hidden="true">
+                <img src="assets/figma/ic-arrow-right.svg" alt="" width="32" height="32" />
+              </span>
+              <p class="promo__text">Помогаем получить протез бесплатно за&nbsp;счёт государства</p>
+              <span class="promo__art promo__art--gov" aria-hidden="true">
+                <img src="assets/figma/promo-arms.png" alt="" width="180" height="145" />
+              </span>
+            </span>
+          </a>
+          <a class="promo__card promo__card--docs" href="#process" data-promo-key="docs">
+            <span class="promo__inner">
+              <span class="promo__arrow" aria-hidden="true">
+                <img src="assets/figma/ic-arrow-right.svg" alt="" width="32" height="32" />
+              </span>
+              <p class="promo__text">Ведём документы:
+ИПРА и&nbsp;сертификат — без&nbsp;лишних поездок</p>
+              <span class="promo__art promo__art--docs" aria-hidden="true">
+                <img src="assets/figma/promo-docs.png" alt="" width="168" height="135" />
+              </span>
+            </span>
+          </a>
+          <a class="promo__card promo__card--walk" href="#contact" data-promo-key="walk">
+            <span class="promo__inner">
+              <span class="promo__arrow" aria-hidden="true">
+                <img src="assets/figma/ic-arrow-right.svg" alt="" width="32" height="32" />
+              </span>
+              <p class="promo__text">Школа ходьбы —
+не&nbsp;оставляем один
+на&nbsp;один с&nbsp;протезом</p>
+              <span class="promo__art promo__art--walk" aria-hidden="true">
+                <img src="assets/figma/promo-walk.png" alt="" width="131" height="145" />
+              </span>
+            </span>
+          </a>
+        </div>
+        <div class="promo__dots" id="promo-dots" role="tablist" aria-label="Слайды">
+          <button class="promo__dot is-on" type="button" aria-label="Слайд 1" data-promo-i="0"></button>
+          <button class="promo__dot" type="button" aria-label="Слайд 2" data-promo-i="1"></button>
+          <button class="promo__dot" type="button" aria-label="Слайд 3" data-promo-i="2"></button>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="page-light">
+      <section class="about-block" id="about-block">
+        <div class="founder">
+          <button class="founder__video" type="button" id="founder-play" aria-label="Смотреть видео">
+            <img src="assets/figma/founder-video.png" alt="" width="174" height="249" />
+            <img class="founder__play" src="assets/figma/ic-play.svg" alt="" width="48" height="48" />
+          </button>
+          <div class="founder__copy">
+            <p class="founder__name">Ибрагим Ибрагимов</p>
+            <p class="founder__role">Основатель LIMB, техник-протезист, живёт с&nbsp;протезом более 16&nbsp;лет</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stats__row">
+            <div class="stats__item">
+              <p class="stats__value"><span class="stats__num">9</span><span class="stats__unit">&nbsp;лет</span></p>
+              <p class="stats__label">опыта<br />в&nbsp;протезировании</p>
+            </div>
+            <div class="stats__item">
+              <p class="stats__value stats__value--tight"><span class="stats__num">2</span><span class="stats__unit">&nbsp;&nbsp;года</span></p>
+              <p class="stats__label">гарантии<br />и&nbsp;обслуживания</p>
+            </div>
+          </div>
+          <div class="stats__row">
+            <div class="stats__item">
+              <p class="stats__value stats__value--tight">10&nbsp;000+</p>
+              <p class="stats__label">часов обучения и&nbsp;практики</p>
+            </div>
+            <div class="stats__item">
+              <p class="stats__value stats__value--tight">1&nbsp;000+</p>
+              <p class="stats__label">пациентов прошли путь с&nbsp;LIMB</p>
+            </div>
+          </div>
+        </div>
+
+        <span class="btn btn--about btn--block" role="text">Больше о&nbsp;компании</span>
+      </section>
+
+      <section class="section section--types" id="types">
+        <h2>Каким будет протез</h2>
+        <p class="intro">Выберите направление и&nbsp;уровень ампутации — покажем, с&nbsp;чего начинается подбор. Окончательную конструкцию определим вместе с&nbsp;протезистом.</p>
+        <div class="types-switch">
+          <div class="tabs" role="tablist">
+            <button class="tab is-on" type="button" data-family="legs">Нижние конечности</button>
+            <button class="tab" type="button" data-family="hands">Верхние конечности</button>
+          </div>
+          <div class="levels" id="levels-legs">
+            <button type="button" class="chip is-on">Голень</button>
+            <button type="button" class="chip">Бедро</button>
+            <button type="button" class="chip">Таз</button>
+          </div>
+          <div class="levels" id="levels-hands" hidden>
+            <button type="button" class="chip is-on">Пальцы</button>
+            <button type="button" class="chip">Кисть</button>
+            <button type="button" class="chip">Предплечье</button>
+            <button type="button" class="chip">Плечо</button>
+          </div>
+        </div>
+        <article class="direction">
+          <img id="dir-photo" src="assets/client/prostheses/shin.png" alt="" width="335" height="260" />
+          <div class="direction__body">
+            <h3 id="dir-title">Голень</h3>
+            <p id="dir-text">После&nbsp;ампутации ниже колена. Гильза, крепление и&nbsp;стопа под&nbsp;вашу активность.</p>
+            <div class="direction__actions">
+              <button class="btn btn--accent btn--block" type="button" data-open data-ctx="dir">Подобрать под&nbsp;мою ситуацию</button>
+              <span class="btn btn--about btn--block direction__catalog" id="dir-catalog" role="text">Смотреть каталог</span>
+            </div>
+            <p class="note">Комплектация зависит от&nbsp;вашей ситуации и&nbsp;оценки специалиста.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="section section--process" id="process">
+        <h2>Получите протез за&nbsp;счёт государства</h2>
+        <p class="intro">Полное сопровождение на&nbsp;каждом этапе, проверенные материалы и&nbsp;гарантия 2&nbsp;года</p>
+        <div class="process__note">
+          <img class="process__note-icon" src="assets/figma/ic-description.svg" alt="" width="32" height="32" />
+          <p>При&nbsp;наличии электронного сертификата государство оплачивает протез</p>
+        </div>
+        <ol class="process">
+          <li class="process__item">
+            <span class="process__num quiz__badge" aria-hidden="true">01</span>
+            <div class="process__copy">
+              <b>Оставьте заявку</b>
+              <p>Свяжемся с&nbsp;вами, уточним ситуацию и&nbsp;ответим на&nbsp;все вопросы</p>
+              <a class="process__phone" href="tel:+78005514717">8&nbsp;800&nbsp;551-47-17</a>
+            </div>
+          </li>
+          <li class="process__item">
+            <span class="process__num quiz__badge" aria-hidden="true">02</span>
+            <div class="process__copy">
+              <b>Осмотр</b>
+              <p>Если не&nbsp;можете приехать — проведём онлайн-консультацию с&nbsp;протезистом; менеджер возьмёт документы под&nbsp;контроль</p>
+            </div>
+          </li>
+          <li class="process__item">
+            <span class="process__num quiz__badge" aria-hidden="true">03</span>
+            <div class="process__copy">
+              <b>Подготовка документов</b>
+              <p>Помогаем с&nbsp;ИПРА и&nbsp;электронным сертификатом по&nbsp;госпрограмме</p>
+            </div>
+          </li>
+          <li class="process__item">
+            <span class="process__num quiz__badge" aria-hidden="true">04</span>
+            <div class="process__copy">
+              <b>Подписание договора</b>
+              <p>После&nbsp;активации электронного сертификата подписываем договор и&nbsp;начинаем изготовление протеза</p>
+            </div>
+          </li>
+        </ol>
+        <button class="btn btn--accent btn--block process__cta" type="button" data-open data-ctx="gov" id="process-cta">Получить консультацию</button>
+      </section>
+
+      <section class="close" id="contact">
+        <h2>Не&nbsp;знаете с&nbsp;чего начать?</h2>
+        <p>Позвоните 8&nbsp;800 551-47-17 или&nbsp;оставьте заявку — перезвоним. Можно без&nbsp;готовых документов.</p>
+        <button class="btn btn--accent btn--block" type="button" data-open>Получить консультацию</button>
+      </section>
+    </div>
+  </div>
+
+  <div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+    <button class="sticky-cta__btn" type="button" id="sticky-cta-btn" data-open>Получить консультацию</button>
+  </div>
+
+  <div class="video-lightbox" id="video-lightbox" hidden>
+    <button class="video-lightbox__close" type="button" id="video-close" aria-label="Закрыть">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <video
+      id="founder-video"
+      class="video-lightbox__media"
+      controls
+      playsinline
+      poster="assets/figma/founder-video.png"
+      src="assets/client/founder-video.mp4"
+    ></video>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="sheet-text">
+    <button class="modal__scrim" type="button" id="modal-scrim" aria-label="Закрыть"></button>
+    <form class="sheet" id="modal-lead" action="#" method="post">
+      <div class="sheet__top">
+        <p class="sheet__text" id="sheet-text">Перезвоним в&nbsp;течение 30&nbsp;минут и&nbsp;ответим на&nbsp;все вопросы</p>
+        <button class="sheet__close" type="button" id="close" aria-label="Закрыть">
+          <img src="assets/figma/ic-round-close.svg" alt="" width="32" height="32" />
+        </button>
+      </div>
+      <div class="lead__fields">
+        <div class="lead__inputs">
+          <label class="field">
+            <span class="visually-hidden">Ваше имя</span>
+            <input name="name" autocomplete="name" placeholder="Ваше имя" />
+          </label>
+          <label class="field">
+            <span class="visually-hidden">Телефон</span>
+            <input name="tel" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required />
+          </label>
+        </div>
+        <label class="consent">
+          <input class="consent__input" type="checkbox" name="consent" required />
+          <span class="consent__box" aria-hidden="true"></span>
+          <span class="consent__text">Даю согласие <a href="#">на&nbsp;обработку персональных данных</a> и&nbsp;принимаю <a href="#">условия пользовательского соглашения</a></span>
+        </label>
+      </div>
+      <button class="btn btn--accent btn--block sheet__submit" type="submit" id="sheet-submit">Отправить</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="home.js?v=81"></script>
+</body>
+</html>
